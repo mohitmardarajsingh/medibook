@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard — MediBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚕️</span> MediBook</a>
+    <div class="nav-links">
+      <a href="doctor-dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="chat.html" class="nav-link">Messages</a>
+      <a href="index.html" class="nav-link">View Site</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-notif" aria-label="Notifications">🔔<span class="notif-dot"></span></button>
+      <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+      <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="doctor-dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="chat.html" class="nav-link">Messages</a>
+    <a href="index.html" class="nav-link">View Site</a>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="avatar-placeholder avatar-md" style="font-size:22px">👨‍⚕️</div>
+      <div>
+        <div class="sidebar-user-name" id="dash-user-name">Dr. Priya Sharma</div>
+        <div class="sidebar-user-role">Cardiologist</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">Overview</div>
+    <div class="sidebar-link active" data-target="dash-overview"><span class="link-icon">📊</span> Dashboard</div>
+    <div class="sidebar-link" data-target="dash-appointments"><span class="link-icon">📅</span> Appointments <span class="link-badge">5</span></div>
+    <div class="sidebar-link" data-target="dash-patients"><span class="link-icon">🧑‍🤝‍🧑</span> Patient List</div>
+    <div class="sidebar-link" data-target="dash-payments"><span class="link-icon">💰</span> Payments</div>
+
+    <div class="sidebar-section-title">Account</div>
+    <div class="sidebar-link" data-target="dash-profile"><span class="link-icon">⚙️</span> Profile Settings</div>
+    <div class="sidebar-link" data-target="dash-notifications"><span class="link-icon">🔔</span> Notifications</div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="dashboard-main">
+
+    <!-- OVERVIEW SECTION -->
+    <section class="dash-section" id="dash-overview">
+      <div class="dashboard-header">
+        <div>
+          <div class="dashboard-title">Welcome back, Dr. Sharma 👋</div>
+          <div class="dashboard-subtitle">Here's what's happening with your practice today</div>
+        </div>
+        <button class="btn btn-primary">+ Add Time Slot</button>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card blue">
+          <div class="stat-card-icon">📅</div>
+          <div class="stat-card-value">8</div>
+          <div class="stat-card-label">Today's Appointments</div>
+          <div class="stat-card-change up">↑ 2 more than yesterday</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-card-icon">🧑‍🤝‍🧑</div>
+          <div class="stat-card-value">1,248</div>
+          <div class="stat-card-label">Total Patients</div>
+          <div class="stat-card-change up">↑ 12% this month</div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-card-icon">💰</div>
+          <div class="stat-card-value">₹4.2L</div>
+          <div class="stat-card-label">Total Earnings</div>
+          <div class="stat-card-change up">↑ ₹18,400 this week</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-card-icon">⭐</div>
+          <div class="stat-card-value">4.9</div>
+          <div class="stat-card-label">Rating (312 reviews)</div>
+          <div class="stat-card-change up">↑ 0.1 this month</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header flex-between">
+          <h4>Upcoming Appointments</h4>
+          <a href="#" class="auth-link" style="font-size:0.875rem" onclick="document.querySelector('[data-target=dash-appointments]').click(); return false;">View all</a>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="appointments-table">
+            <thead>
+              <tr><th>Patient</th><th>Time</th><th>Type</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">🧑</div> Rahul Verma</td>
+                <td>10:00 AM</td>
+                <td><span class="badge badge-blue">📹 Online</span></td>
+                <td><span class="apt-status pending">⏳ Pending</span></td>
+                <td class="apt-actions">
+                  <button class="btn btn-sm btn-success appt-accept">Accept</button>
+                  <button class="btn btn-sm btn-danger appt-reject">Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩</div> Sneha Patel</td>
+                <td>11:00 AM</td>
+                <td><span class="badge badge-gray">🏥 In-Person</span></td>
+                <td><span class="apt-status confirmed">✅ Confirmed</span></td>
+                <td class="apt-actions">
+                  <button class="btn btn-sm btn-secondary appt-complete">Mark Done</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">🧑</div> Amit Kumar</td>
+                <td>02:00 PM</td>
+                <td><span class="badge badge-blue">📹 Online</span></td>
+                <td><span class="apt-status pending">⏳ Pending</span></td>
+                <td class="apt-actions">
+                  <button class="btn btn-sm btn-success appt-accept">Accept</button>
+                  <button class="btn btn-sm btn-danger appt-reject">Reject</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPOINTMENTS SECTION -->
+    <section class="dash-section" id="dash-appointments" style="display:none">
+      <div class="dashboard-header">
+        <div>
+          <div class="dashboard-title">Appointment Management</div>
+          <div class="dashboard-subtitle">Accept, reject, or manage your patient appointments</div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="tab-pending">Pending (3)</button>
+        <button class="tab-btn" data-tab="tab-confirmed">Confirmed (5)</button>
+        <button class="tab-btn" data-tab="tab-completed">Completed (124)</button>
+        <button class="tab-btn" data-tab="tab-cancelled">Cancelled (8)</button>
+      </div>
+      <div class="tab-content active" id="tab-pending">
+        <div class="card">
+          <table class="appointments-table">
+            <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Fee</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">🧑</div> Rahul Verma</td>
+                <td>Today</td><td>10:00 AM</td><td>₹800</td>
+                <td class="apt-actions"><button class="btn btn-sm btn-success appt-accept">Accept</button><button class="btn btn-sm btn-danger appt-reject">Reject</button></td>
+              </tr>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">🧑</div> Amit Kumar</td>
+                <td>Today</td><td>02:00 PM</td><td>₹800</td>
+                <td class="apt-actions"><button class="btn btn-sm btn-success appt-accept">Accept</button><button class="btn btn-sm btn-danger appt-reject">Reject</button></td>
+              </tr>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩</div> Divya Singh</td>
+                <td>Tomorrow</td><td>09:30 AM</td><td>₹800</td>
+                <td class="apt-actions"><button class="btn btn-sm btn-success appt-accept">Accept</button><button class="btn btn-sm btn-danger appt-reject">Reject</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-confirmed">
+        <div class="card">
+          <table class="appointments-table">
+            <thead><tr><th>Patient</th><th>Date</th><th>Time</th><th>Fee</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩</div> Sneha Patel</td>
+                <td>Today</td><td>11:00 AM</td><td>₹800</td>
+                <td class="apt-actions"><button class="btn btn-sm btn-secondary appt-complete">Mark Completed</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-content" id="tab-completed">
+        <div class="empty-state"><div class="empty-icon">✅</div><div class="empty-title">124 completed appointments</div><div class="empty-text">Your consultation history is securely stored</div></div>
+      </div>
+      <div class="tab-content" id="tab-cancelled">
+        <div class="empty-state"><div class="empty-icon">❌</div><div class="empty-title">8 cancelled appointments</div></div>
+      </div>
+    </section>
+
+    <!-- PATIENTS SECTION -->
+    <section class="dash-section" id="dash-patients" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Patient List</div></div>
+      <div class="card">
+        <table class="appointments-table">
+          <thead><tr><th>Patient</th><th>Last Visit</th><th>Visits</th><th>Prescription</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="apt-patient"><div class="avatar-placeholder avatar-sm">🧑</div> Rahul Verma</td>
+              <td>22 Jun 2026</td><td>4</td>
+              <td><button class="btn btn-sm btn-secondary">📄 View</button></td>
+              <td><button class="btn btn-sm btn-secondary">📝 Add Notes</button></td>
+            </tr>
+            <tr>
+              <td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩</div> Sneha Patel</td>
+              <td>18 Jun 2026</td><td>2</td>
+              <td><button class="btn btn-sm btn-secondary">📄 View</button></td>
+              <td><button class="btn btn-sm btn-secondary">📝 Add Notes</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAYMENTS SECTION -->
+    <section class="dash-section" id="dash-payments" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Payment Dashboard</div></div>
+      <div class="stat-cards">
+        <div class="stat-card blue"><div class="stat-card-icon">💰</div><div class="stat-card-value">₹4.2L</div><div class="stat-card-label">Total Earnings</div></div>
+        <div class="stat-card yellow"><div class="stat-card-icon">⏳</div><div class="stat-card-value">₹12,400</div><div class="stat-card-label">Pending Payments</div></div>
+        <div class="stat-card green"><div class="stat-card-icon">📱</div><div class="stat-card-value">₹2.8L</div><div class="stat-card-label">Online Payments</div></div>
+        <div class="stat-card purple"><div class="stat-card-icon">💵</div><div class="stat-card-value">₹1.4L</div><div class="stat-card-label">Offline Payments</div></div>
+      </div>
+    </section>
+
+    <!-- PROFILE SETTINGS -->
+    <section class="dash-section" id="dash-profile" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Profile Settings</div></div>
+      <div class="card">
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Dr. Priya Sharma"></div>
+            <div class="form-group"><label class="form-label">Specialization</label><input type="text" class="form-control" value="Cardiologist"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Experience (years)</label><input type="number" class="form-control" value="14"></div>
+            <div class="form-group"><label class="form-label">Consultation Fee (₹)</label><input type="number" class="form-control" value="800"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Hospital Name</label><input type="text" class="form-control" value="Apollo Hospital"></div>
+          <div class="form-group"><label class="form-label">Hospital Address</label><input type="text" class="form-control" value="Bandra West, Mumbai"></div>
+          <div class="form-group"><label class="form-label">Bio</label><textarea class="form-control">Dr. Priya Sharma is a renowned cardiologist with 14+ years of experience...</textarea></div>
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS SECTION -->
+    <section class="dash-section" id="dash-notifications" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Notifications</div></div>
+      <div class="card">
+        <div class="card-body">
+          <div class="flex gap-2 mb-2" style="padding-bottom:12px;border-bottom:1px solid var(--border)"><span>📅</span> New appointment request from Rahul Verma</div>
+          <div class="flex gap-2 mb-2" style="padding-bottom:12px;border-bottom:1px solid var(--border)"><span>⭐</span> You received a new 5-star review</div>
+          <div class="flex gap-2"><span>💰</span> Payment of ₹800 received from Sneha Patel</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

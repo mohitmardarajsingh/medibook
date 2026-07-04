@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Register — MediBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-page">
+  <!-- ============ LEFT BRAND PANEL ============ -->
+  <div class="auth-left">
+    <a href="index.html" class="auth-brand">
+      <span class="logo-icon">⚕️</span> MediBook
+    </a>
+    <div class="auth-hero-text">
+      <h2>Healthcare made simple, for everyone.</h2>
+      <p>Join thousands of patients and doctors who trust MediBook for fast, transparent, and reliable healthcare access.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feature"><span class="auth-feature-icon">⚡</span> Book appointments in under 60 seconds</div>
+      <div class="auth-feature"><span class="auth-feature-icon">🔒</span> Bank-grade secure payments</div>
+      <div class="auth-feature"><span class="auth-feature-icon">📹</span> Online & in-person consultations</div>
+      <div class="auth-feature"><span class="auth-feature-icon">⭐</span> Verified doctor ratings & reviews</div>
+    </div>
+  </div>
+
+  <!-- ============ RIGHT FORM PANEL ============ -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <h1 class="auth-title">Welcome to MediBook</h1>
+      <p class="auth-subtitle">Login or create an account to get started</p>
+
+      <div class="auth-toggle">
+        <div class="auth-toggle-btn active" data-mode="login">Login</div>
+        <div class="auth-toggle-btn" data-mode="register">Register</div>
+      </div>
+
+      <!-- User Type Selection (shared) -->
+      <div class="form-group">
+        <label class="form-label">I am a</label>
+        <div class="user-type-select">
+          <div class="user-type-option selected" data-type="patient">
+            <div class="user-type-icon">🧑</div>
+            <div class="user-type-label">Patient</div>
+            <div class="user-type-sub">Book appointments</div>
+          </div>
+          <div class="user-type-option" data-type="doctor">
+            <div class="user-type-icon">👨‍⚕️</div>
+            <div class="user-type-label">Doctor</div>
+            <div class="user-type-sub">Manage practice</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ LOGIN FORM ============ -->
+      <form id="login-form" onsubmit="return false;">
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email Address<span>*</span></label>
+          <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password<span>*</span></label>
+          <div class="password-toggle-wrap">
+            <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+            <span class="password-toggle">👁️</span>
+          </div>
+        </div>
+        <div class="flex-between mb-2">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.875rem;color:var(--text-secondary)">
+            <input type="checkbox" style="accent-color:var(--primary)"> Remember me
+          </label>
+          <span class="auth-link" style="font-size:0.875rem">Forgot password?</span>
+        </div>
+        <button type="button" id="login-submit" class="btn btn-primary btn-lg w-full">Login to Account</button>
+      </form>
+
+      <!-- ============ REGISTER FORM ============ -->
+      <form id="register-form" style="display:none" onsubmit="return false;">
+        <div class="register-sections">
+          <div class="register-section-title">Basic Information</div>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name<span>*</span></label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address<span>*</span></label>
+              <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Mobile Number<span>*</span></label>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="98765 43210" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password<span>*</span></label>
+            <div class="password-toggle-wrap">
+              <input type="password" id="reg-password" class="form-control" placeholder="Minimum 8 characters" required>
+              <span class="password-toggle">👁️</span>
+            </div>
+          </div>
+
+          <!-- Patient-only fields -->
+          <div id="patient-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-age">Age</label>
+                <input type="number" id="reg-age" class="form-control" placeholder="e.g. 28" min="0" max="120">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-gender">Gender</label>
+                <select id="reg-gender" class="form-control">
+                  <option value="">Select</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Doctor-only fields -->
+          <div id="doctor-extra-fields" style="display:none">
+            <div class="register-section-title">Professional Details</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-degree">Degree<span>*</span></label>
+                <input type="text" id="reg-degree" class="form-control" placeholder="e.g. MBBS, MD">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-specialization">Specialization<span>*</span></label>
+                <select id="reg-specialization" class="form-control">
+                  <option value="">Select Specialization</option>
+                  <option>Cardiologist</option>
+                  <option>Dermatologist</option>
+                  <option>Neurologist</option>
+                  <option>Orthopedic Surgeon</option>
+                  <option>Pediatrician</option>
+                  <option>Dentist</option>
+                  <option>Eye Specialist</option>
+                  <option>Psychiatrist</option>
+                  <option>Gynecologist</option>
+                  <option>ENT Specialist</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-experience">Years of Experience</label>
+                <input type="number" id="reg-experience" class="form-control" placeholder="e.g. 10" min="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-fee">Consultation Fee (₹)</label>
+                <input type="number" id="reg-fee" class="form-control" placeholder="e.g. 600" min="0">
+              </div>
+            </div>
+
+            <div class="register-section-title">Hospital & Clinic Details</div>
+            <div class="form-group">
+              <label class="form-label" for="reg-hospital">Hospital Name</label>
+              <input type="text" id="reg-hospital" class="form-control" placeholder="e.g. Apollo Hospital">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-hospital-address">Hospital Address</label>
+              <input type="text" id="reg-hospital-address" class="form-control" placeholder="Full hospital address">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-clinic-address">Clinic Address</label>
+              <input type="text" id="reg-clinic-address" class="form-control" placeholder="Personal clinic address (if any)">
+            </div>
+
+            <div class="register-section-title">Availability</div>
+            <div class="form-group">
+              <label class="form-label">Available Days</label>
+              <div class="day-checkbox-grid">
+                <div class="day-checkbox"><input type="checkbox" id="day-mon"><label for="day-mon">Mon</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-tue"><label for="day-tue">Tue</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-wed"><label for="day-wed">Wed</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-thu"><label for="day-thu">Thu</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-fri"><label for="day-fri">Fri</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-sat"><label for="day-sat">Sat</label></div>
+                <div class="day-checkbox"><input type="checkbox" id="day-sun"><label for="day-sun">Sun</label></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-time">Available Time</label>
+              <input type="text" id="reg-time" class="form-control" placeholder="e.g. 9:00 AM - 5:00 PM">
+            </div>
+
+            <div class="register-section-title">Bank Details (for payouts)</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-account-name">Account Holder Name</label>
+                <input type="text" id="reg-account-name" class="form-control" placeholder="As per bank records">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-bank-name">Bank Name</label>
+                <input type="text" id="reg-bank-name" class="form-control" placeholder="e.g. HDFC Bank">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reg-account-number">Account Number</label>
+                <input type="text" id="reg-account-number" class="form-control" placeholder="Enter account number">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reg-ifsc">IFSC Code</label>
+                <input type="text" id="reg-ifsc" class="form-control" placeholder="e.g. HDFC0001234">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-upi">UPI ID</label>
+              <input type="text" id="reg-upi" class="form-control" placeholder="yourname@upi">
+            </div>
+
+            <div class="register-section-title">Profile & Bio</div>
+            <div class="form-group">
+              <label class="form-label">Profile Photo</label>
+              <div class="file-upload-area" id="photo-upload-area">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Click or drag photo to upload</div>
+              </div>
+              <input type="file" id="photo-input" accept="image/*" style="display:none">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-bio">Bio / About</label>
+              <textarea id="reg-bio" class="form-control" placeholder="Tell patients about your expertise and approach to care..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-languages">Languages Spoken</label>
+              <input type="text" id="reg-languages" class="form-control" placeholder="e.g. English, Hindi, Tamil">
+            </div>
+          </div>
+        </div>
+
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:0.875rem;color:var(--text-secondary);margin:16px 0">
+          <input type="checkbox" required style="accent-color:var(--primary);margin-top:3px">
+          I agree to the <span class="auth-link">Terms of Service</span> and <span class="auth-link">Privacy Policy</span>
+        </label>
+        <button type="button" id="register-submit" class="btn btn-primary btn-lg w-full">Create Account</button>
+      </form>
+
+      <div class="auth-divider">
+        <div class="auth-divider-line"></div>
+        <span class="auth-divider-text">OR CONTINUE WITH</span>
+        <div class="auth-divider-line"></div>
+      </div>
+      <div class="auth-social">
+        <button type="button" class="social-auth-btn">🔵 Google</button>
+        <button type="button" class="social-auth-btn">📘 Facebook</button>
+      </div>
+
+      <div class="auth-link-row">
+        Don't have an account? <span class="auth-link" onclick="document.querySelector('[data-mode=register]').click()">Sign up free</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Show/hide patient fields based on user type toggle
+  document.querySelectorAll('.user-type-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const patientFields = document.getElementById('patient-fields');
+      if (patientFields) patientFields.style.display = opt.dataset.type === 'patient' ? 'block' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

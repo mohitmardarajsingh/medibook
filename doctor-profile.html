@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Profile — MediBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚕️</span> MediBook</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+      <a href="index.html#hospitals-section" class="nav-link">Hospitals</a>
+      <a href="chat.html" class="nav-link">Messages</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <a href="login.html" class="btn btn-secondary btn-sm" id="nav-auth-btn">Login</a>
+      <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+    <a href="chat.html" class="nav-link">Messages</a>
+    <a href="login.html" class="nav-link">Login / Register</a>
+  </div>
+</nav>
+
+<!-- ============ PROFILE HERO ============ -->
+<div class="profile-hero">
+  <div class="profile-inner">
+    <div class="profile-top">
+      <div class="profile-photo-wrap">
+        <div class="profile-photo" id="profile-photo">👩‍⚕️</div>
+        <div class="verified-badge" title="Verified Doctor">✓</div>
+      </div>
+      <div class="profile-info">
+        <div class="flex-between" style="align-items:flex-start;flex-wrap:wrap;gap:12px">
+          <div>
+            <h1 class="profile-name" id="profile-name">Dr. Priya Sharma</h1>
+            <div class="profile-qual" id="profile-qual">MBBS, MD (Cardiology)</div>
+          </div>
+          <div class="flex gap-1">
+            <button class="btn btn-secondary btn-sm" id="share-btn">📤 Share</button>
+            <button class="btn btn-secondary btn-sm" onclick="toggleBookmark(1, event)">🤍 Save</button>
+          </div>
+        </div>
+        <div class="profile-badges">
+          <span class="badge badge-blue" id="profile-spec">Cardiologist</span>
+          <span class="badge badge-yellow" id="profile-badge">🔥 High Demand</span>
+          <span class="badge badge-green">✓ Verified Doctor</span>
+        </div>
+        <div class="profile-meta">
+          <div class="profile-meta-item">⏳ <span id="profile-exp">14 years experience</span></div>
+          <div class="profile-meta-item">🗣️ <span id="profile-languages">English, Hindi, Marathi</span></div>
+          <div class="profile-meta-item">
+            <span id="profile-stars"></span>
+            <strong id="profile-rating">4.9</strong>/5 · <span id="profile-reviews">312 reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container section-sm">
+  <div class="grid-2" style="grid-template-columns:2fr 1fr;gap:28px;align-items:start">
+
+    <!-- LEFT: Main Content -->
+    <div>
+      <!-- About -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="mb-2">About Doctor</h3>
+          <p id="profile-bio">Loading bio...</p>
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="mb-2">Weekly Availability</h3>
+          <div id="availability-grid" class="availability-grid"></div>
+        </div>
+      </div>
+
+      <!-- Hospital Details -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="mb-2">Hospital Information</h3>
+          <div class="grid-2">
+            <div class="doctor-meta-item"><span class="meta-label">Hospital</span><span class="meta-value" id="profile-hospital">Apollo Hospital</span></div>
+            <div class="doctor-meta-item"><span class="meta-label">Department</span><span class="meta-value" id="profile-department">Cardiology</span></div>
+            <div class="doctor-meta-item"><span class="meta-label">Floor</span><span class="meta-value" id="profile-floor">3rd Floor</span></div>
+            <div class="doctor-meta-item"><span class="meta-label">Room Number</span><span class="meta-value" id="profile-room">301</span></div>
+          </div>
+          <div class="mt-3" style="border-top:1px solid var(--border);padding-top:14px">
+            <div class="flex-between mb-1"><span class="text-muted">📍 Hospital Address</span><span id="profile-address" style="font-weight:600">Bandra West, Mumbai</span></div>
+            <div class="flex-between mb-1"><span class="text-muted">🏠 Clinic Address</span><span id="profile-clinic" style="font-weight:600">Linking Road, Bandra</span></div>
+            <div class="flex-between mb-1"><span class="text-muted">🚨 Emergency Contact</span><span id="profile-emergency" style="font-weight:600">+91 22 4567 8901</span></div>
+            <div class="flex-between"><span class="text-muted">☎️ Reception Number</span><span id="profile-reception" style="font-weight:600">+91 22 4567 8900</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Location & Map -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <h3 class="mb-2">Location</h3>
+          <div class="map-placeholder">
+            <span>🗺️</span>
+            Embedded Google Map Placeholder
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button class="btn btn-primary btn-sm" onclick="window.open('https://maps.google.com','_blank')">📍 Get Directions</button>
+            <button class="btn btn-secondary btn-sm">☎️ Call Hospital</button>
+            <button class="btn btn-success btn-sm">💬 WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ratings & Reviews -->
+      <div class="card">
+        <div class="card-body">
+          <h3 class="mb-2">Ratings & Reviews</h3>
+          <div class="flex gap-3" style="align-items:center;margin-bottom:18px">
+            <div style="text-align:center">
+              <div style="font-size:2.5rem;font-weight:800;color:var(--primary)">4.8</div>
+              <div id="profile-stars-2" style="margin:4px 0">★★★★★</div>
+              <div class="text-muted" style="font-size:0.8125rem">312 reviews</div>
+            </div>
+            <div id="rating-breakdown" class="rating-breakdown" style="flex:1"></div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="box-shadow:none;border:1px solid var(--border)">
+              <div class="card-body" style="padding:16px">
+                <div class="mb-1">★★★★★</div>
+                <p style="font-size:0.875rem">"Clean clinic, friendly doctor, and very little waiting time. Highly recommend!"</p>
+                <div class="text-muted mt-1" style="font-size:0.8125rem">— Rohit K.</div>
+              </div>
+            </div>
+            <div class="card" style="box-shadow:none;border:1px solid var(--border)">
+              <div class="card-body" style="padding:16px">
+                <div class="mb-1">★★★★★</div>
+                <p style="font-size:0.875rem">"Excellent diagnosis and treatment. Dr. Sharma explained everything clearly."</p>
+                <div class="text-muted mt-1" style="font-size:0.8125rem">— Sneha P.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Booking Sidebar -->
+    <div>
+      <div class="card" style="position:sticky;top:calc(var(--nav-h) + 20px)">
+        <div class="card-body">
+          <h3 class="mb-3">Book Appointment</h3>
+          <div class="summary-row">
+            <span class="summary-label">Available Tickets</span>
+            <span class="summary-value" id="profile-available">8 / 30</span>
+          </div>
+          <div class="progress mt-1 mb-3">
+            <div class="progress-bar" id="ticket-progress" style="width:0%"></div>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Consultation Fee</span>
+            <span class="summary-value" id="profile-fee">₹800</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Appointment Duration</span>
+            <span class="summary-value">20 mins</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Waiting Time</span>
+            <span class="summary-value">~10 mins</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Next Available Slot</span>
+            <span class="summary-value" style="color:var(--accent)">Today, 11:00 AM</span>
+          </div>
+          <a href="booking.html?id=1" id="book-btn" class="btn btn-primary btn-lg w-full mt-3">Book Appointment</a>
+          <div class="flex gap-2 mt-2">
+            <span class="badge badge-blue" style="flex:1;justify-content:center;padding:8px">📹 Online</span>
+            <span class="badge badge-gray" style="flex:1;justify-content:center;padding:8px">🏥 In-Person</span>
+          </div>
+          <div class="mt-3" style="border-top:1px solid var(--border);padding-top:14px">
+            <div class="form-label mb-1">Payment Options</div>
+            <div class="flex gap-1" style="font-size:0.8125rem;color:var(--text-muted)">💳 Online · 💵 Cash at Hospital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 MediBook. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="back-to-top" aria-label="Back to top">↑</div>
+
+<script src="script.js"></script>
+</body>
+</html>

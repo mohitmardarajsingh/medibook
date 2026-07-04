@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediBook — Find & Book Top Doctors Online</title>
+<meta name="description" content="Book appointments with verified doctors across specialties. Search by symptoms, compare ratings, and consult online or in-person.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ EMERGENCY BAR ============ -->
+<div class="emergency-bar">
+  🚨 Medical Emergency? Call <a href="tel:112">112</a> or <a href="#" id="emergency-btn">Click for Emergency Help</a>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">⚕️</span>
+      MediBook
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+      <a href="index.html#hospitals-section" class="nav-link">Hospitals</a>
+      <a href="chat.html" class="nav-link">Messages</a>
+      <a href="index.html#faq-section" class="nav-link">FAQs</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div style="position:relative">
+        <button class="nav-notif" id="notification-bell" aria-label="Notifications">
+          🔔<span class="notif-dot"></span>
+        </button>
+        <div id="notif-dropdown" style="display:none;position:absolute;top:48px;right:0;width:300px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);z-index:200;overflow:hidden">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border);font-weight:700">Notifications</div>
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.875rem">✅ Appointment confirmed with Dr. Priya Sharma</div>
+          <div style="padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.875rem">💊 Reminder: Visit tomorrow at 10:00 AM</div>
+          <div style="padding:12px 16px;font-size:0.875rem">⭐ Rate your recent consultation</div>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-secondary btn-sm" id="nav-auth-btn">Login</a>
+      <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link active">Home</a>
+    <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+    <a href="index.html#hospitals-section" class="nav-link">Hospitals</a>
+    <a href="chat.html" class="nav-link">Messages</a>
+    <a href="index.html#faq-section" class="nav-link">FAQs</a>
+    <a href="login.html" class="nav-link">Login / Register</a>
+  </div>
+</nav>
+
+<!-- ============ HERO SECTION ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><span class="pulse-dot"></span> 50,000+ Verified Doctors</div>
+      <h1>Your health, <em>one</em> click away</h1>
+      <p class="hero-desc">Search by symptoms, disease, or specialist. Compare ratings, fees, and availability, then book your appointment in under a minute — online or in-person.</p>
+      <div class="hero-ctas">
+        <a href="#doctors-section" class="btn btn-primary btn-lg">Find a Doctor</a>
+        <a href="login.html" class="btn btn-outline btn-lg">Join as a Doctor</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-counter="50000" data-suffix="+">0</span>
+          <span class="hero-stat-label">Verified Doctors</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-counter="2500000" data-suffix="+">0</span>
+          <span class="hero-stat-label">Appointments Booked</span>
+        </div>
+        <div class="hero-stat-item">
+          <span class="hero-stat-num" data-counter="98" data-suffix="%">0</span>
+          <span class="hero-stat-label">Patient Satisfaction</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ecg-card">
+        <div class="ecg-header">
+          <span class="ecg-label">Live Vitals Monitor</span>
+          <span class="ecg-status">Stable</span>
+        </div>
+        <div class="ecg-line">
+          <svg class="ecg-svg" viewBox="0 0 600 80" preserveAspectRatio="none">
+            <polyline points="0,40 40,40 50,40 60,10 70,70 80,40 100,40 140,40 150,40 160,10 170,70 180,40 200,40 240,40 250,40 260,10 270,70 280,40 300,40 340,40 350,40 360,10 370,70 380,40 400,40 440,40 450,40 460,10 470,70 480,40 500,40 540,40 550,40 560,10 570,70 580,40 600,40"
+              fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="ecg-doctors">
+          <div class="ecg-doctor">
+            <div class="ecg-doctor-name">Dr. Priya Sharma</div>
+            <div class="ecg-doctor-spec">Cardiologist · 4.9★</div>
+          </div>
+          <div class="ecg-doctor">
+            <div class="ecg-doctor-name">Dr. Vikram Nair</div>
+            <div class="ecg-doctor-spec">Neurologist · 4.9★</div>
+          </div>
+        </div>
+        <div class="floating-card floating-card-1">
+          <div class="floating-card-content">
+            <div class="floating-icon green">✅</div>
+            <div>
+              <div class="floating-text-main">Booking Confirmed</div>
+              <div class="floating-text-sub">Today, 10:00 AM</div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card floating-card-2">
+          <div class="floating-card-content">
+            <div class="floating-icon blue">⭐</div>
+            <div>
+              <div class="floating-text-main">4.8 / 5 Rating</div>
+              <div class="floating-text-sub">312 Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SEARCH BAR ============ -->
+<section class="search-section">
+  <div class="search-wrapper">
+    <div class="search-card">
+      <h3>What are you looking for today?</h3>
+      <form id="search-form" class="search-bar-wrapper">
+        <div class="search-bar-inner">
+          <input type="text" id="main-search" class="search-input" placeholder="Search doctor, disease, symptom, specialization..." autocomplete="off" aria-label="Search">
+          <div class="search-divider"></div>
+          <select class="search-location" aria-label="Location">
+            <option>Bangalore</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Chennai</option>
+            <option>Kolkata</option>
+          </select>
+          <button type="submit" class="search-btn-main">🔍 Search</button>
+        </div>
+        <div id="search-suggestions" class="search-suggestions"></div>
+      </form>
+      <div class="search-tags">
+        <span class="search-tag-label">Popular:</span>
+        <span class="search-tag">Fever</span>
+        <span class="search-tag">Heart</span>
+        <span class="search-tag">Skin</span>
+        <span class="search-tag">Dentist</span>
+        <span class="search-tag">Eye</span>
+        <span class="search-tag">Bone</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPECIALISTS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Browse by Specialty</span>
+      <h2>Popular Specialists</h2>
+      <p>Find the right expert for your specific health concern</p>
+    </div>
+    <div id="specialists-grid" class="specialist-grid"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURED DOCTORS ============ -->
+<section class="section" style="background:var(--bg-subtle)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Top Rated</span>
+      <h2>Featured Doctors</h2>
+      <p>Highly rated specialists trusted by thousands of patients</p>
+    </div>
+    <div id="featured-doctors-grid" class="grid-3"></div>
+  </div>
+</section>
+
+<!-- ============ ALL DOCTORS / FILTER + SEARCH RESULTS ============ -->
+<section class="section" id="doctors-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">All Doctors</span>
+      <h2>Find Your Doctor</h2>
+      <p>Filter and sort to find the perfect match for your needs</p>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <select id="sort-filter" class="filter-select" aria-label="Sort by">
+        <option value="popular">Sort: Most Popular</option>
+        <option value="rating">Sort: Highest Rated</option>
+        <option value="fee-low">Sort: Lowest Fee</option>
+        <option value="fee-high">Sort: Highest Fee</option>
+        <option value="experience">Sort: Most Experienced</option>
+        <option value="available">Sort: Available Today</option>
+      </select>
+      <select id="spec-filter" class="filter-select" aria-label="Filter by specialization">
+        <option value="">All Specializations</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Orthopedic">Orthopedic</option>
+        <option value="Dermatologist">Dermatologist</option>
+        <option value="Neurologist">Neurologist</option>
+        <option value="Pediatrician">Pediatrician</option>
+        <option value="Dentist">Dentist</option>
+        <option value="Eye">Eye Specialist</option>
+        <option value="Psychiatrist">Psychiatrist</option>
+      </select>
+      <select id="gender-filter" class="filter-select" aria-label="Filter by gender">
+        <option value="">Any Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+      <select id="exp-filter" class="filter-select" aria-label="Filter by experience">
+        <option value="0">Any Experience</option>
+        <option value="5">5+ Years</option>
+        <option value="10">10+ Years</option>
+        <option value="15">15+ Years</option>
+      </select>
+      <select id="fee-filter" class="filter-select" aria-label="Filter by fee">
+        <option value="9999">Any Fee</option>
+        <option value="500">Under ₹500</option>
+        <option value="800">Under ₹800</option>
+        <option value="1200">Under ₹1200</option>
+      </select>
+      <span class="filter-count" id="doctor-count">8 doctors found</span>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div id="doctor-grid" class="grid-3"></div>
+    <div class="pagination">
+      <div class="page-btn disabled">‹</div>
+      <div class="page-btn active">1</div>
+      <div class="page-btn">2</div>
+      <div class="page-btn">3</div>
+      <div class="page-btn">›</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOSPITALS ============ -->
+<section class="section" style="background:var(--bg-subtle)" id="hospitals-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Trusted Network</span>
+      <h2>Top Hospitals</h2>
+      <p>Partnered with India's leading healthcare institutions</p>
+    </div>
+    <div id="hospitals-grid" class="grid-4"></div>
+  </div>
+</section>
+
+<!-- ============ AI ASSISTANT PREVIEW ============ -->
+<section class="section ai-section">
+  <div class="container ai-inner">
+    <div class="ai-text">
+      <span class="section-eyebrow" style="background:rgba(255,255,255,0.1);color:#fff">AI-Powered</span>
+      <h2>Meet MediBot, your 24/7 health assistant</h2>
+      <p>Describe your symptoms in plain language and get instant guidance, doctor recommendations, and emergency advice — anytime, anywhere.</p>
+      <div class="ai-features">
+        <div class="ai-feature"><span class="ai-feature-icon">🩺</span> Symptom analysis & health guidance</div>
+        <div class="ai-feature"><span class="ai-feature-icon">👨‍⚕️</span> Personalized doctor recommendations</div>
+        <div class="ai-feature"><span class="ai-feature-icon">🚨</span> Emergency severity detection</div>
+        <div class="ai-feature"><span class="ai-feature-icon">📍</span> Nearby specialist suggestions</div>
+      </div>
+      <a href="#" class="btn btn-primary btn-lg mt-3" onclick="document.getElementById('ai-fab-btn').click(); return false;">Chat with MediBot</a>
+    </div>
+    <div class="ai-chat-preview">
+      <div class="ai-chat-header">
+        <div class="ai-avatar">🤖</div>
+        <div>
+          <div class="ai-name">MediBot</div>
+          <div class="ai-status">● Online now</div>
+        </div>
+      </div>
+      <div class="ai-messages">
+        <div class="ai-msg bot">Hi! I'm MediBot. What symptoms are you experiencing today?</div>
+        <div class="ai-msg user">I have a fever and headache</div>
+        <div class="ai-msg bot">I recommend rest and hydration. If fever exceeds 103°F, please see a doctor. Shall I find a specialist near you?</div>
+        <div class="ai-typing"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<section class="stats-section">
+  <div class="container stats-grid">
+    <div>
+      <div class="stat-num" data-counter="50000" data-suffix="+">0</div>
+      <div class="stat-label">Verified Doctors</div>
+    </div>
+    <div>
+      <div class="stat-num" data-counter="1200" data-suffix="+">0</div>
+      <div class="stat-label">Partner Hospitals</div>
+    </div>
+    <div>
+      <div class="stat-num" data-counter="2500000" data-suffix="+">0</div>
+      <div class="stat-label">Happy Patients</div>
+    </div>
+    <div>
+      <div class="stat-num" data-counter="4" data-suffix=".8★">0</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Patient Stories</span>
+      <h2>What our patients say</h2>
+      <p>Real experiences from people who found care through MediBook</p>
+    </div>
+    <div id="testimonials-grid" class="grid-4"></div>
+  </div>
+</section>
+
+<!-- ============ HEALTH TIPS ============ -->
+<section class="section" style="background:var(--bg-subtle)">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">Stay Informed</span>
+      <h2>Daily Health Tips</h2>
+      <p>Simple habits for a healthier life</p>
+    </div>
+    <div id="health-tips-grid" class="grid-3"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq-section">
+  <div class="container" style="max-width:760px">
+    <div class="section-header">
+      <span class="section-eyebrow">Need Help?</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="tabs" style="border:none;flex-direction:column;gap:10px">
+      <div class="card" style="padding:18px 22px"><h4>How do I book an appointment?</h4><p class="mt-1">Search for a doctor, view their profile, select a date and time slot, choose a payment method, and confirm. You'll receive instant confirmation.</p></div>
+      <div class="card" style="padding:18px 22px"><h4>Can I consult doctors online?</h4><p class="mt-1">Yes! Many of our doctors offer online video consultations. Look for the "Online" badge on their profile or card.</p></div>
+      <div class="card" style="padding:18px 22px"><h4>Is my payment information secure?</h4><p class="mt-1">Absolutely. All payments are processed through encrypted, secure payment gateways supporting UPI, cards, and net banking.</p></div>
+      <div class="card" style="padding:18px 22px"><h4>What if I need to cancel my appointment?</h4><p class="mt-1">You can cancel or reschedule anytime from your Patient Dashboard up to 2 hours before your scheduled appointment time.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span class="logo-icon">⚕️</span> MediBook</div>
+        <p class="footer-desc">India's most trusted platform for finding and booking appointments with verified doctors across all specialties.</p>
+        <div class="social-links mt-3">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">📷</a>
+          <a href="#" class="social-link">💼</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">For Patients</div>
+        <div class="footer-links">
+          <a href="#doctors-section" class="footer-link">Find Doctors</a>
+          <a href="#hospitals-section" class="footer-link">Hospitals</a>
+          <a href="login.html" class="footer-link">Book Appointment</a>
+          <a href="chat.html" class="footer-link">Chat with Doctor</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">For Doctors</div>
+        <div class="footer-links">
+          <a href="login.html" class="footer-link">Join as Doctor</a>
+          <a href="doctor-dashboard.html" class="footer-link">Doctor Dashboard</a>
+          <a href="#" class="footer-link">Pricing</a>
+          <a href="#" class="footer-link">Resources</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Company</div>
+        <div class="footer-links">
+          <a href="#" class="footer-link">About Us</a>
+          <a href="#faq-section" class="footer-link">FAQs</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MediBook. All rights reserved.</span>
+      <span>Made with care for your health 💙</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ BACK TO TOP ============ -->
+<div class="back-to-top" aria-label="Back to top">↑</div>
+
+<!-- ============ AI FLOATING CHATBOT ============ -->
+<div class="ai-fab">
+  <button class="ai-fab-btn" id="ai-fab-btn" aria-label="Open AI Assistant">💬</button>
+  <div class="ai-chat-window" id="ai-chat-window">
+    <div class="ai-chat-win-header">
+      <div class="ai-win-avatar">🤖</div>
+      <div class="ai-win-info">
+        <div class="ai-win-name">MediBot Assistant</div>
+        <div class="ai-win-status">● Online now</div>
+      </div>
+      <span style="cursor:pointer;font-size:18px" onclick="document.getElementById('ai-fab-btn').click()">✕</span>
+    </div>
+    <div class="ai-chat-win-messages" id="ai-win-messages"></div>
+    <div class="ai-quick-replies">
+      <span class="quick-reply">I have fever</span>
+      <span class="quick-reply">Chest pain</span>
+      <span class="quick-reply">Skin allergy</span>
+    </div>
+    <div class="ai-chat-win-input">
+      <input type="text" id="ai-win-input" class="ai-win-input" placeholder="Type your symptoms..." aria-label="Chat message">
+      <button class="ai-win-send" id="ai-win-send" aria-label="Send">➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

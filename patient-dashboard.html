@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Dashboard — MediBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span class="logo-icon">⚕️</span> MediBook</a>
+    <div class="nav-links">
+      <a href="patient-dashboard.html" class="nav-link active">Dashboard</a>
+      <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+      <a href="chat.html" class="nav-link">Messages</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <button class="nav-notif" aria-label="Notifications">🔔<span class="notif-dot"></span></button>
+      <button class="btn btn-secondary btn-sm" onclick="logout()">Logout</button>
+      <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <div class="mobile-nav">
+    <a href="patient-dashboard.html" class="nav-link active">Dashboard</a>
+    <a href="index.html#doctors-section" class="nav-link">Find Doctors</a>
+    <a href="chat.html" class="nav-link">Messages</a>
+  </div>
+</nav>
+
+<div class="dashboard-layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="avatar-placeholder avatar-md" style="font-size:22px">🧑</div>
+      <div>
+        <div class="sidebar-user-name" id="dash-user-name">Anjali Sharma</div>
+        <div class="sidebar-user-role">Patient</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">My Health</div>
+    <div class="sidebar-link active" data-target="dash-overview"><span class="link-icon">🏠</span> Overview</div>
+    <div class="sidebar-link" data-target="dash-upcoming"><span class="link-icon">📅</span> Upcoming Appointments</div>
+    <div class="sidebar-link" data-target="dash-history"><span class="link-icon">🕓</span> Appointment History</div>
+    <div class="sidebar-link" data-target="dash-favorites"><span class="link-icon">❤️</span> Favorite Doctors</div>
+    <div class="sidebar-link" data-target="dash-reports"><span class="link-icon">📋</span> Medical Reports</div>
+
+    <div class="sidebar-section-title">Account</div>
+    <div class="sidebar-link" data-target="dash-payments"><span class="link-icon">💳</span> Payment History</div>
+    <div class="sidebar-link" data-target="dash-profile"><span class="link-icon">⚙️</span> Profile Settings</div>
+  </aside>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="dashboard-main">
+
+    <!-- OVERVIEW -->
+    <section class="dash-section" id="dash-overview">
+      <div class="dashboard-header">
+        <div>
+          <div class="dashboard-title">Welcome back, <span id="dash-user-name-2">Anjali</span> 👋</div>
+          <div class="dashboard-subtitle">Here's your health summary</div>
+        </div>
+        <a href="index.html#doctors-section" class="btn btn-primary">+ Book Appointment</a>
+      </div>
+
+      <div class="stat-cards">
+        <div class="stat-card blue"><div class="stat-card-icon">📅</div><div class="stat-card-value" id="upcoming-count">2</div><div class="stat-card-label">Upcoming Appointments</div></div>
+        <div class="stat-card green"><div class="stat-card-icon">✅</div><div class="stat-card-value">12</div><div class="stat-card-label">Completed Visits</div></div>
+        <div class="stat-card purple"><div class="stat-card-icon">❤️</div><div class="stat-card-value" id="fav-count">3</div><div class="stat-card-label">Favorite Doctors</div></div>
+        <div class="stat-card yellow"><div class="stat-card-icon">📋</div><div class="stat-card-value">5</div><div class="stat-card-label">Medical Reports</div></div>
+      </div>
+
+      <div class="grid-2" style="grid-template-columns:1.5fr 1fr">
+        <div>
+          <div class="card-header" style="border:none;padding:0 0 12px"><h4>Your Appointments</h4></div>
+          <div id="patient-appts"></div>
+        </div>
+        <div>
+          <div class="card mb-3">
+            <div class="card-body">
+              <h4 class="mb-2">🤖 AI Health Suggestions</h4>
+              <p style="font-size:0.875rem">Based on your recent visits, consider a routine cardiology checkup every 6 months given your history.</p>
+              <button class="btn btn-secondary btn-sm mt-2" onclick="document.getElementById('ai-fab-btn').click()">Ask MediBot</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <h4 class="mb-2">⭐ Recommended Doctors</h4>
+              <div class="flex gap-2 mb-2" style="align-items:center">
+                <div class="avatar-placeholder avatar-sm">👨‍⚕️</div>
+                <div style="flex:1"><div style="font-weight:600;font-size:0.875rem">Dr. Vikram Nair</div><div class="text-muted" style="font-size:0.75rem">Neurologist · 4.9★</div></div>
+              </div>
+              <div class="flex gap-2" style="align-items:center">
+                <div class="avatar-placeholder avatar-sm">👩‍⚕️</div>
+                <div style="flex:1"><div style="font-weight:600;font-size:0.875rem">Dr. Shalini Gupta</div><div class="text-muted" style="font-size:0.75rem">Pediatrician · 4.8★</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section class="dash-section" id="dash-upcoming" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Upcoming Appointments</div></div>
+      <div id="patient-appts-2"></div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="dash-section" id="dash-history" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Appointment History</div></div>
+      <div class="card">
+        <table class="appointments-table">
+          <thead><tr><th>Doctor</th><th>Date</th><th>Specialization</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩‍⚕️</div> Dr. Priya Sharma</td><td>12 May 2026</td><td>Cardiologist</td><td><span class="apt-status completed">🏁 Completed</span></td></tr>
+            <tr><td class="apt-patient"><div class="avatar-placeholder avatar-sm">👨‍⚕️</div> Dr. Arun Patel</td><td>28 Apr 2026</td><td>Eye Specialist</td><td><span class="apt-status completed">🏁 Completed</span></td></tr>
+            <tr><td class="apt-patient"><div class="avatar-placeholder avatar-sm">👩‍⚕️</div> Dr. Meera Iyer</td><td>15 Mar 2026</td><td>Dentist</td><td><span class="apt-status cancelled">❌ Cancelled</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="dash-section" id="dash-favorites" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Favorite Doctors</div></div>
+      <div id="favorites-grid" class="grid-3"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="dash-section" id="dash-reports" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Medical Reports</div></div>
+      <div class="empty-state"><div class="empty-icon">📋</div><div class="empty-title">No reports uploaded yet</div><div class="empty-text">Your doctor can upload reports here after your visit</div></div>
+    </section>
+
+    <!-- PAYMENTS -->
+    <section class="dash-section" id="dash-payments" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Payment History</div></div>
+      <div class="card">
+        <table class="appointments-table">
+          <thead><tr><th>Doctor</th><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Dr. Priya Sharma</td><td>12 May 2026</td><td>₹944</td><td>UPI</td><td><span class="apt-status completed">Paid</span></td></tr>
+            <tr><td>Dr. Arun Patel</td><td>28 Apr 2026</td><td>₹472</td><td>Card</td><td><span class="apt-status completed">Paid</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="dash-section" id="dash-profile" style="display:none">
+      <div class="dashboard-header"><div class="dashboard-title">Profile Settings</div></div>
+      <div class="card">
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Anjali Sharma"></div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" value="anjali.sharma@email.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Mobile Number</label><input type="tel" class="form-control" value="9876543210"></div>
+            <div class="form-group"><label class="form-label">Age</label><input type="number" class="form-control" value="29"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-control"><option selected>Female</option><option>Male</option><option>Other</option></select>
+          </div>
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Render favorites grid using bookmarked doctor IDs
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const grid = document.getElementById('favorites-grid');
+      const appts2 = document.getElementById('patient-appts-2');
+      if (grid && typeof DOCTORS_DATA !== 'undefined') {
+        const favs = DOCTORS_DATA.filter(d => state.bookmarks.includes(d.id));
+        if (favs.length) {
+          state.filteredDoctors = favs;
+          renderDoctorGrid('favorites-grid');
+        } else {
+          grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">❤️</div><div class="empty-title">No favorite doctors yet</div><div class="empty-text">Save doctors you like for quick access</div></div>';
+        }
+      }
+      if (appts2) appts2.innerHTML = document.getElementById('patient-appts').innerHTML;
+    }, 100);
+  });
+</script>
+</body>
+</html>
